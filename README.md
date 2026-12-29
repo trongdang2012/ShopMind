@@ -6,11 +6,11 @@
 
 ## 1. Tài liệu làm việc nhóm (Đọc trước khi code!)
 
-| Tài liệu | Nội dung chính |
+| Tài liệu (Microsoft Word - Times New Roman, cỡ 12) | Nội dung chính |
 | :--- | :--- |
-| [`docs/KE_HOACH_2_TUAN.md`](docs/KE_HOACH_2_TUAN.md) | **Tiến độ & Phân công 14 ngày (7 Chặng x 2 ngày/chặng)** từ nhỏ đến lớn cho Thành viên A, B, C + Câu hỏi tự kiểm tra cuối mỗi chặng. |
-| [`docs/HUONG_DAN_GITHUB_NHOM.md`](docs/HUONG_DAN_GITHUB_NHOM.md) | **Quy trình Git & GitHub chuẩn nhóm 3 người**, 5 luật chống xung đột code, cách dùng `dotnet user-secrets` bảo mật API Key. |
-| [`docs/GIAI_THICH_KHUNG_VA_VAN_DAP.md`](docs/GIAI_THICH_KHUNG_VA_VAN_DAP.md) | **Giải thích kiến trúc `View -> Controller -> Service -> Repository -> DB`**, cơ chế RAG + Function Calling và bộ câu hỏi vấn đáp mẫu. |
+| [`docs/KE_HOACH_2_TUAN.docx`](docs/KE_HOACH_2_TUAN.docx) | **Tiến độ & Phân công 14 ngày (7 Chặng x 2 ngày/chặng)** từ nhỏ đến lớn cho Thành viên A, B, C + Câu hỏi tự kiểm tra cuối mỗi chặng. |
+| [`docs/HUONG_DAN_GITHUB_NHOM.docx`](docs/HUONG_DAN_GITHUB_NHOM.docx) | **Quy trình Git & GitHub chuẩn nhóm 3 người**, 5 luật chống xung đột code, cách dùng `dotnet user-secrets` bảo mật API Key. |
+| [`docs/GIAI_THICH_KHUNG_VA_VAN_DAP.docx`](docs/GIAI_THICH_KHUNG_VA_VAN_DAP.docx) | **Giải thích kiến trúc `View -> Controller -> Service -> Repository -> DB`**, cơ chế RAG + Function Calling và bộ câu hỏi vấn đáp mẫu. |
 
 ---
 
