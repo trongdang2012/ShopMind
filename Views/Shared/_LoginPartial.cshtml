@@ -1,0 +1,37 @@
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+
+@* Partial View hiển thị trạng thái Đăng nhập / Đăng xuất trên thanh Navbar (Thành viên A phụ trách) *@
+<div class="d-flex align-items-center gap-2">
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        var currentUser = await UserManager.GetUserAsync(User);
+        var displayName = !string.IsNullOrWhiteSpace(currentUser?.FullName)
+            ? currentUser.FullName
+            : User.Identity.Name;
+
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="btn btn-warning btn-sm fw-semibold">
+                Quản trị Admin
+            </a>
+        }
+
+        <span class="small text-dark me-1">
+            Xin chào, <strong>@displayName</strong>
+        </span>
+
+        <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+            <button type="submit" class="btn btn-outline-danger btn-sm">Đăng xuất</button>
+        </form>
+    }
+    else
+    {
+        <a asp-area="" asp-controller="Account" asp-action="Login" class="btn btn-outline-primary btn-sm">
+            Đăng nhập
+        </a>
+        <a asp-area="" asp-controller="Account" asp-action="Register" class="btn btn-primary btn-sm">
+            Đăng ký
+        </a>
+    }
+</div>

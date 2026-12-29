@@ -32,22 +32,21 @@
                             <a class="nav-link text-dark" href="/hangfire" target="_blank">Hangfire</a>
                         </li>
                     </ul>
-                    <div class="d-flex align-items-center gap-2">
-                        @if (User.Identity?.IsAuthenticated == true)
-                        {
-                            <span class="small text-muted">Xin chào, <strong>@User.Identity.Name</strong></span>
-                        }
-                        else
-                        {
-                            <span class="badge bg-light text-secondary border">Tài khoản mẫu: admin@shopmind.local / Admin@123</span>
-                        }
-                    </div>
+                    <!-- Khu vực Đăng nhập / Đăng xuất tách riêng ra _LoginPartial.cshtml (Thành viên A) -->
+                    <partial name="_LoginPartial" />
                 </div>
             </div>
         </nav>
     </header>
 
     <div class="container">
+        @if (TempData["SuccessMessage"] is string successMsg)
+        {
+            <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+                @successMsg
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+            </div>
+        }
         <main role="main" class="pb-5">
             @RenderBody()
         </main>
