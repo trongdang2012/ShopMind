@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ShopMind.Data;
@@ -6,10 +7,11 @@ namespace ShopMind.Areas.Admin.Controllers;
 
 /// <summary>
 /// Trang tổng quan khu vực Quản trị (/Admin/Dashboard).
-/// Lưu ý: Ở Chặng 2 khi Thành viên A hoàn thiện trang Login Identity, mở comment [Authorize(Roles = "Admin")] bên dưới!
+/// Đã bật [Authorize(Roles = "Admin")]: khách chưa đăng nhập sẽ bị chuyển về /Account/Login,
+/// tài khoản Customer thường cố vào sẽ bị chặn tại /Account/AccessDenied.
 /// </summary>
 [Area("Admin")]
-// [Authorize(Roles = DbSeeder.RoleAdmin)]
+[Authorize(Roles = DbSeeder.RoleAdmin)]
 public class DashboardController : Controller
 {
     private readonly ApplicationDbContext _context;

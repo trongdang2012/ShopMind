@@ -12,12 +12,11 @@ public static class MemberAServiceExtensions
 {
     public static IServiceCollection AddMemberAServices(this IServiceCollection services)
     {
-        services.AddScoped<IChatbotService, GeminiChatbotService>();
+        // Chặng 1: Xác thực người dùng (Đăng ký / Đăng nhập / Đăng xuất)
+        services.AddScoped<IAuthService, AuthService>();
 
-        // TODO (Thành viên A - Chặng 2..6): Đăng ký thêm các Service của A tại đây:
-        // services.AddScoped<IFaqService, FaqService>();
-        // services.AddScoped<IEmbeddingService, GeminiEmbeddingService>();
-        // services.AddScoped<IVnPayService, VnPayService>();
+        // Khung Chatbot AI (hoàn thiện RAG & Function Calling ở Chặng 3 - 5)
+        services.AddScoped<IChatbotService, GeminiChatbotService>();
 
         return services;
     }

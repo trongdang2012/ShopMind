@@ -1,0 +1,55 @@
+@model ShopMind.Models.ViewModels.Auth.LoginViewModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h3 class="fw-bold text-center text-primary mb-1">Đăng nhập ShopMind</h3>
+                <p class="text-muted text-center small mb-4">Chào mừng bạn quay trở lại cửa hàng</p>
+
+                <form asp-controller="Account" asp-action="Login" method="post">
+                    <input type="hidden" asp-for="ReturnUrl" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label fw-semibold"></label>
+                        <input asp-for="Email" class="form-control" placeholder="Nhập địa chỉ Email" autofocus />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label fw-semibold"></label>
+                        <input asp-for="Password" class="form-control" placeholder="Nhập mật khẩu" />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input asp-for="RememberMe" class="form-check-input" />
+                        <label asp-for="RememberMe" class="form-check-label small"></label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                        Đăng nhập
+                    </button>
+                </form>
+
+                <div class="bg-light border rounded p-2 mt-3 small text-muted">
+                    <strong>Tài khoản Admin dùng thử:</strong> <code>admin@shopmind.local</code> / <code>Admin@123</code>
+                </div>
+
+                <hr class="my-3" />
+                <div class="text-center small">
+                    Chưa có tài khoản?
+                    <a asp-controller="Account" asp-action="Register" class="fw-semibold text-decoration-none">Đăng ký tài khoản mới</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

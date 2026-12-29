@@ -12,9 +12,12 @@
         <a class="navbar-brand fw-bold" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
             ShopMind Admin
         </a>
-        <div class="d-flex gap-2">
+        <div class="d-flex align-items-center gap-2">
             <a class="btn btn-outline-light btn-sm" href="/hangfire" target="_blank">Hangfire Jobs</a>
             <a class="btn btn-primary btn-sm" asp-area="" asp-controller="Home" asp-action="Index">Về trang bán hàng</a>
+            <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                <button type="submit" class="btn btn-danger btn-sm">Đăng xuất</button>
+            </form>
         </div>
     </nav>
 
