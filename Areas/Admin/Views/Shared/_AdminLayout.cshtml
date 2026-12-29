@@ -35,7 +35,10 @@
                 <!-- KHU VỰC MENU CỦA THÀNH VIÊN C -->
                 <div class="small text-uppercase text-muted fw-bold mb-2">Catalog & User (TV C)</div>
                 <ul class="nav flex-column mb-3">
-                    <li class="nav-item"><span class="nav-link px-2 text-secondary">Danh mục (Sắp mở)</span></li>
+                    <li class="nav-item">
+                        <a class="nav-link px-2 @(ViewContext.RouteData.Values["controller"]?.ToString() == "Category" ? "fw-bold text-primary" : "")"
+                           asp-area="Admin" asp-controller="Category" asp-action="Index">Danh mục</a>
+                    </li>
                     <li class="nav-item"><span class="nav-link px-2 text-secondary">Sản phẩm (Sắp mở)</span></li>
                     <li class="nav-item"><span class="nav-link px-2 text-secondary">Người dùng (Sắp mở)</span></li>
                 </ul>

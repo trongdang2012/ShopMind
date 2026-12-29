@@ -1,0 +1,60 @@
+@model ShopMind.Models.ViewModels.Category.CategoryFormViewModel
+@{
+    ViewData["Title"] = "Chỉnh sửa danh mục";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="fw-bold mb-1">Chỉnh sửa danh mục #@Model.Id</h2>
+        <p class="text-muted small mb-0">Cập nhật thông tin danh mục hoặc chuyển trạng thái ẩn/hiện.</p>
+    </div>
+    <a asp-area="Admin" asp-controller="Category" asp-action="Index" class="btn btn-outline-secondary">
+        &larr; Quay lại danh sách
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <form asp-area="Admin" asp-controller="Category" asp-action="Edit" asp-route-id="@Model.Id" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label fw-semibold"></label>
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Slug" class="form-label fw-semibold"></label>
+                        <input asp-for="Slug" class="form-control" placeholder="Để trống nếu muốn tự sinh lại từ Tên danh mục" />
+                        <div class="form-text">Xóa trống ô này nếu bạn muốn hệ thống tự tạo lại Slug theo Tên danh mục mới.</div>
+                        <span asp-validation-for="Slug" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label fw-semibold"></label>
+                        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-check form-switch mb-4">
+                        <input asp-for="IsActive" class="form-check-input" />
+                        <label asp-for="IsActive" class="form-check-label fw-semibold"></label>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary fw-semibold px-4">Lưu thay đổi</button>
+                        <a asp-area="Admin" asp-controller="Category" asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

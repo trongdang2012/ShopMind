@@ -1,0 +1,157 @@
+@model List<ShopMind.Models.ViewModels.Category.CategoryListItemViewModel>
+@{
+    ViewData["Title"] = "Quản lý Danh mục";
+    var keyword = ViewBag.Keyword as string;
+    bool? isActive = ViewBag.IsActive as bool?;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+        <h2 class="fw-bold mb-1">Quản lý Danh mục sản phẩm</h2>
+        <p class="text-muted small mb-0">
+            Tạo mới, cập nhật và bật/tắt hiển thị danh mục. Danh mục đã có sản phẩm sẽ được bảo vệ bằng cơ chế <strong>Ẩn (IsActive = false)</strong> thay vì xóa cứng.
+        </p>
+    </div>
+    <a asp-area="Admin" asp-controller="Category" asp-action="Create" class="btn btn-primary fw-semibold">
+        + Thêm danh mục mới
+    </a>
+</div>
+
+@if (TempData["SuccessMessage"] is string successMsg)
+{
+    <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+        @successMsg
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] is string errorMsg)
+{
+    <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+        @errorMsg
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+    </div>
+}
+
+<!-- Bộ lọc tìm kiếm & trạng thái -->
+<div class="card border-0 shadow-sm mb-3">
+    <div class="card-body">
+        <form asp-area="Admin" asp-controller="Category" asp-action="Index" method="get" class="row g-2 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label small fw-semibold text-muted mb-1">Tìm theo tên, slug hoặc mô tả</label>
+                <input type="text" name="keyword" value="@keyword" class="form-control" placeholder="Ví dụ: Laptop, phụ kiện..." />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold text-muted mb-1">Trạng thái hiển thị</label>
+                <select name="isActive" class="form-select">
+                    <option value="" selected="@(isActive == null)">Tất cả trạng thái</option>
+                    <option value="true" selected="@(isActive == true)">Đang hiển thị</option>
+                    <option value="false" selected="@(isActive == false)">Đang ẩn</option>
+                </select>
+            </div>
+            <div class="col-md-4 d-flex gap-2">
+                <button type="submit" class="btn btn-dark">Lọc kết quả</button>
+                <a asp-area="Admin" asp-controller="Category" asp-action="Index" class="btn btn-outline-secondary">Xóa lọc</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Bảng danh sách danh mục -->
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        @if (Model.Count == 0)
+        {
+            <div class="text-center py-5 text-muted">
+                <p class="mb-2">Chưa có danh mục nào phù hợp với điều kiện lọc.</p>
+                <a asp-area="Admin" asp-controller="Category" asp-action="Create" class="btn btn-sm btn-primary">
+                    Thêm danh mục đầu tiên
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 60px;">ID</th>
+                            <th>Tên danh mục</th>
+                            <th>Đường dẫn (Slug)</th>
+                            <th class="text-center">Số sản phẩm</th>
+                            <th class="text-center">Trạng thái</th>
+                            <th>Ngày tạo</th>
+                            <th class="text-end" style="width: 240px;">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr class="@(item.IsActive ? "" : "table-secondary text-muted")">
+                                <td class="fw-semibold">#@item.Id</td>
+                                <td>
+                                    <div class="fw-semibold">@item.Name</div>
+                                    @if (!string.IsNullOrWhiteSpace(item.Description))
+                                    {
+                                        <div class="small text-muted text-truncate" style="max-width: 320px;" title="@item.Description">
+                                            @item.Description
+                                        </div>
+                                    }
+                                </td>
+                                <td><code>@item.Slug</code></td>
+                                <td class="text-center">
+                                    <span class="badge @(item.ProductCount > 0 ? "bg-info text-dark" : "bg-light text-secondary border")">
+                                        @item.ProductCount sản phẩm
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    @if (item.IsActive)
+                                    {
+                                        <span class="badge bg-success">Đang hiển thị</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Đang ẩn</span>
+                                    }
+                                </td>
+                                <td class="small">@item.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                                <td class="text-end">
+                                    <div class="d-inline-flex gap-1">
+                                        <a asp-area="Admin" asp-controller="Category" asp-action="Edit" asp-route-id="@item.Id"
+                                           class="btn btn-sm btn-outline-primary">
+                                            Sửa
+                                        </a>
+
+                                        <form asp-area="Admin" asp-controller="Category" asp-action="ToggleActive" asp-route-id="@item.Id"
+                                              method="post" class="d-inline">
+                                            <button type="submit"
+                                                    class="btn btn-sm @(item.IsActive ? "btn-outline-warning" : "btn-outline-success")">
+                                                @(item.IsActive ? "Ẩn" : "Hiện")
+                                            </button>
+                                        </form>
+
+                                        @if (item.ProductCount == 0)
+                                        {
+                                            <form asp-area="Admin" asp-controller="Category" asp-action="Delete" asp-route-id="@item.Id"
+                                                  method="post" class="d-inline"
+                                                  onsubmit="return confirm('Bạn có chắc muốn xóa vĩnh viễn danh mục trống này không?');">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <button type="button" class="btn btn-sm btn-outline-secondary" disabled
+                                                    title="Danh mục đã có @item.ProductCount sản phẩm, hãy dùng nút Ẩn thay vì xóa cứng">
+                                                Xóa
+                                            </button>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
