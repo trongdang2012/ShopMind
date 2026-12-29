@@ -1,0 +1,53 @@
+﻿@model List<Product>
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<div class="p-4 p-md-5 mb-4 rounded-3 bg-primary-subtle border">
+    <div class="col-lg-9 px-0">
+        <span class="badge bg-primary mb-2">Đồ án Công nghệ .NET - Nhóm 3 sinh viên</span>
+        <h1 class="display-6 fw-bold">ShopMind - Thương mại điện tử tích hợp Trợ lý AI</h1>
+        <p class="lead my-3">
+            Khung dự án chuẩn <strong>View &rarr; Controller &rarr; Service &rarr; Repository &rarr; SQL Server</strong> đã sẵn sàng!
+            Bấm nút <strong>"Trợ lý AI ShopMind"</strong> ở góc phải dưới để kiểm tra kết nối SignalR streaming.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="btn btn-primary">
+                Mở trang Quản trị (Area Admin)
+            </a>
+            <a href="/hangfire" target="_blank" class="btn btn-outline-dark">
+                Mở Hangfire Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+
+<h3 class="fw-bold mb-3">Sản phẩm mẫu từ Database (@Model.Count sản phẩm)</h3>
+<div class="row g-3">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body d-flex flex-column">
+                    <span class="badge bg-secondary-subtle text-secondary align-self-start mb-2">
+                        @(item.Category?.Name ?? "Chưa phân loại")
+                    </span>
+                    <h5 class="card-title fw-bold">@item.Name</h5>
+                    <p class="card-text text-muted small flex-grow-1">@item.ShortDescription</p>
+                    <div class="mt-2">
+                        @if (item.DiscountPrice.HasValue)
+                        {
+                            <span class="fs-5 fw-bold text-danger">@item.DiscountPrice.Value.ToString("N0") đ</span>
+                            <span class="text-muted text-decoration-line-through small ms-2">@item.Price.ToString("N0") đ</span>
+                        }
+                        else
+                        {
+                            <span class="fs-5 fw-bold text-primary">@item.Price.ToString("N0") đ</span>
+                        }
+                    </div>
+                    <div class="small text-success mt-1">Tồn kho: @item.StockQuantity</div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

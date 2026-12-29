@@ -1,0 +1,9 @@
+# Tự động chuẩn hóa ký tự xuống dòng giữa các máy Windows / macOS trong nhóm để tránh diff giả toàn file
+* text=auto
+*.cs text diff=csharp
+*.cshtml text
+*.json text
+*.md text
+*.sln text eol=crlf
+*.slnx text eol=crlf
+*.csproj text

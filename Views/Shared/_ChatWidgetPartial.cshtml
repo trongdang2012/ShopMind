@@ -1,0 +1,95 @@
+<!-- Partial View khung Chatbot nổi góc phải dưới (Thành viên A phụ trách) -->
+<div id="shopmind-chat-widget" style="position: fixed; bottom: 20px; right: 20px; z-index: 1050;">
+    <button id="chat-toggle-btn" type="button" class="btn btn-primary rounded-pill shadow px-3 py-2 fw-semibold">
+        Trợ lý AI ShopMind
+    </button>
+
+    <div id="chat-panel" class="card shadow-lg border-0 mt-2 d-none" style="width: 350px; max-width: 90vw;">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <span class="fw-bold">Trợ lý tư vấn AI (SignalR)</span>
+            <button id="chat-close-btn" type="button" class="btn-close btn-close-white btn-sm" aria-label="Đóng"></button>
+        </div>
+        <div id="chat-messages" class="card-body overflow-auto bg-light" style="height: 280px; font-size: 0.9rem;">
+            <div class="p-2 bg-white rounded shadow-sm mb-2">
+                Xin chào! Tôi là trợ lý AI của <strong>ShopMind</strong>. Bạn có thể gõ thử tin nhắn để kiểm tra luồng streaming SignalR nhé!
+            </div>
+        </div>
+        <div class="card-footer bg-white p-2">
+            <form id="chat-form" class="d-flex gap-1">
+                <input id="chat-input" type="text" class="form-control form-control-sm" placeholder="Hỏi sản phẩm, chính sách, đơn hàng..." autocomplete="off" />
+                <button type="submit" class="btn btn-primary btn-sm px-3">Gửi</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const toggleBtn = document.getElementById("chat-toggle-btn");
+        const closeBtn = document.getElementById("chat-close-btn");
+        const panel = document.getElementById("chat-panel");
+        const form = document.getElementById("chat-form");
+        const input = document.getElementById("chat-input");
+        const messagesBox = document.getElementById("chat-messages");
+
+        let sessionId = localStorage.getItem("shopmind_chat_session") || "";
+        let currentBotBubble = null;
+        let hubConnection = null;
+
+        toggleBtn.addEventListener("click", () => panel.classList.toggle("d-none"));
+        closeBtn.addEventListener("click", () => panel.classList.add("d-none"));
+
+        async function ensureConnected() {
+            if (hubConnection && hubConnection.state === signalR.HubConnectionState.Connected) return;
+
+            hubConnection = new signalR.HubConnectionBuilder()
+                .withUrl("/hubs/chat")
+                .withAutomaticReconnect()
+                .build();
+
+            hubConnection.on("SessionInitialized", function (id) {
+                sessionId = id;
+                localStorage.setItem("shopmind_chat_session", id);
+            });
+
+            hubConnection.on("ReceiveChunk", function (chunk) {
+                if (!currentBotBubble) {
+                    currentBotBubble = document.createElement("div");
+                    currentBotBubble.className = "p-2 bg-white rounded shadow-sm mb-2";
+                    messagesBox.appendChild(currentBotBubble);
+                }
+                currentBotBubble.textContent += chunk;
+                messagesBox.scrollTop = messagesBox.scrollHeight;
+            });
+
+            hubConnection.on("ReceiveCompleted", function () {
+                currentBotBubble = null;
+            });
+
+            await hubConnection.start();
+        }
+
+        form.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const text = input.value.trim();
+            if (!text) return;
+
+            const userBubble = document.createElement("div");
+            userBubble.className = "p-2 bg-primary text-white rounded shadow-sm mb-2 ms-4";
+            userBubble.textContent = text;
+            messagesBox.appendChild(userBubble);
+            messagesBox.scrollTop = messagesBox.scrollHeight;
+            input.value = "";
+
+            try {
+                await ensureConnected();
+                await hubConnection.invoke("SendMessage", sessionId, text);
+            } catch (err) {
+                const errBubble = document.createElement("div");
+                errBubble.className = "p-2 bg-danger-subtle text-danger rounded mb-2 small";
+                errBubble.textContent = "Không thể kết nối ChatHub: " + err;
+                messagesBox.appendChild(errBubble);
+            }
+        });
+    });
+</script>

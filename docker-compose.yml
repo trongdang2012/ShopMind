@@ -1,0 +1,29 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: shopmind-sqlserver
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=ShopMind@StrongPass2026!
+    ports:
+      - "1433:1433"
+    volumes:
+      - shopmind_sqldata:/var/opt/mssql
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: shopmind-web
+    depends_on:
+      - sqlserver
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=ShopMindDb;User Id=sa;Password=ShopMind@StrongPass2026!;TrustServerCertificate=True;MultipleActiveResultSets=true
+    restart: unless-stopped
+
+volumes:
+  shopmind_sqldata:

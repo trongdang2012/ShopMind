@@ -1,0 +1,51 @@
+## Chuẩn .gitignore cho Visual Studio & ASP.NET Core (.NET 10)
+## Tuyệt đối không đẩy thư mục build, cấu hình cá nhân (.vs, .user) và API Key thật lên GitHub!
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.slnx.user
+
+# Visual Studio / Rider / VS Code caches
+.vs/
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Secret & Local Configs (CHỐNG LỘ API KEY!)
+.env
+.env.*
+appsettings.Local.json
+appsettings.*.local.json
+secrets.json
+
+# NuGet & OS artifacts
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+Thumbs.db
+.DS_Store
